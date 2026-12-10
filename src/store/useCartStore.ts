@@ -1,6 +1,6 @@
-import { create } from "zustand";
-import { persist, createJSONStorage } from "zustand/middleware";
-import type { CartItem, Product } from "../types/shop";
+import { create } from 'zustand';
+import { persist, createJSONStorage } from 'zustand/middleware';
+import type { CartItem, Product } from '../types/shop';
 
 interface CartState {
   items: CartItem[];
@@ -36,9 +36,7 @@ export const useCartStore = create<CartState>()(
       decrementItem: (id) =>
         set((state) => ({
           items: state.items
-            .map((item) =>
-              item.id === id ? { ...item, qty: item.qty - 1 } : item,
-            )
+            .map((item) => (item.id === id ? { ...item, qty: item.qty - 1 } : item))
             .filter((item) => item.qty > 0),
         })),
 
@@ -50,7 +48,7 @@ export const useCartStore = create<CartState>()(
       clearCart: () => set({ items: [] }),
     }),
     {
-      name: "cart-storage",
+      name: 'cart-storage',
       storage: createJSONStorage(() => localStorage),
       partialize: (state) => ({ items: state.items }),
     },

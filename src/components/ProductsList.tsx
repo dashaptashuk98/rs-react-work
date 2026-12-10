@@ -1,4 +1,4 @@
-import type { Product } from "../types/shop";
+import type { Product } from '../types/shop';
 interface ProductListProps {
   list: Product[];
   onAdd: (id: number) => void;
@@ -12,11 +12,7 @@ export default function ProductList({ list, onAdd }: ProductListProps) {
           <article key={product.id} className="card">
             <h3>{product.title}</h3>
             <p className="price">${product.price}</p>
-            <button
-              onClick={() => onAdd(product.id)}
-              type="button"
-              className="btn btn-primary"
-            >
+            <button onClick={() => onAdd(product.id)} type="button" className="btn btn-primary">
               Add to cart
             </button>
           </article>

@@ -1,4 +1,4 @@
-import { useCartStore } from "../store/useCartStore";
+import { useCartStore } from '../store/useCartStore';
 
 export default function Cart() {
   const items = useCartStore((state) => state.items);
@@ -8,10 +8,7 @@ export default function Cart() {
   const clearCart = useCartStore((state) => state.clearCart);
 
   const totalCount = items.reduce((sum, item) => sum + item.qty, 0);
-  const totalPrice = items.reduce(
-    (sum, item) => sum + item.price * item.qty,
-    0,
-  );
+  const totalPrice = items.reduce((sum, item) => sum + item.price * item.qty, 0);
 
   return (
     <aside className="cart" aria-label="Shopping cart">
@@ -65,9 +62,7 @@ export default function Cart() {
                     </button>
                   </div>
 
-                  <span className="cart-item-subtotal">
-                    ${(item.price * item.qty).toFixed(2)}
-                  </span>
+                  <span className="cart-item-subtotal">${(item.price * item.qty).toFixed(2)}</span>
                 </div>
               </li>
             ))}

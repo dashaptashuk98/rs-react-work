@@ -1,5 +1,5 @@
-import { create } from "zustand";
-import type { Product } from "../types/shop";
+import { create } from 'zustand';
+import type { Product } from '../types/shop';
 
 interface ProductsState {
   items: Product[];
@@ -16,7 +16,7 @@ export const useProductsStore = create<ProductsState>((set) => ({
   fetchProducts: async () => {
     set({ isLoading: true, error: null });
     try {
-      const response = await fetch("https://fakestoreapi.com/products");
+      const response = await fetch('https://fakestoreapi.com/products');
       if (!response.ok) {
         throw new Error(`HTTP error: ${response.status}`);
       }
@@ -25,7 +25,7 @@ export const useProductsStore = create<ProductsState>((set) => ({
     } catch (err) {
       set({
         isLoading: false,
-        error: err instanceof Error ? err.message : "Failed to load products",
+        error: err instanceof Error ? err.message : 'Failed to load products',
       });
     }
   },

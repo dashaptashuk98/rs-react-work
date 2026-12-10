@@ -1,6 +1,4 @@
-import { createContext } from "react";
-import type { ThemeContextType } from "../types/shop";
+import { createContext } from 'react';
+import type { ThemeContextType } from '../types/shop';
 
-export const ThemeContext = createContext<ThemeContextType | undefined>(
-  undefined,
-);
+export const ThemeContext = createContext<ThemeContextType | undefined>(undefined);
