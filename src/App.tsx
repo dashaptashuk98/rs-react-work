@@ -1,20 +1,43 @@
-/**
- * Placeholder starting point.
- *
- * This is a coaching starter, not a finished app. Do NOT ask the AI to build the
- * whole Mini-shop here — read docs/TASK.md, plan the approach with your assistant, and
- * build it in small, understood steps. Replace this component as you go, and
- * record each decision in CHANGELOG.md.
- */
+import { useEffect } from "react";
+import "./App.css";
+import Header from "./components/Header";
+import ProductList from "./components/ProductsList";
+import Cart from "./components/Cart";
+import { useProductsStore } from "./store/useProductsStore";
+import { useCartStore } from "./store/useCartStore";
+import { ThemeProvider } from "./context/ThemeProvider";
+
 export function App() {
+  const items = useProductsStore((state) => state.items);
+  const isLoading = useProductsStore((state) => state.isLoading);
+  const error = useProductsStore((state) => state.error);
+  const fetchProducts = useProductsStore((state) => state.fetchProducts);
+
+  const addItem = useCartStore((state) => state.addItem);
+
+  useEffect(() => {
+    fetchProducts();
+  }, [fetchProducts]);
+
+  function handleAdd(id: number) {
+    const product = items.find((p) => p.id === id);
+    if (!product) return;
+    addItem(product);
+  }
+
   return (
-    <main>
-      <h1>Mini-shop — start here</h1>
-      <p>
-        Open <code>docs/TASK.md</code> for the requirements, then work through them with your AI
-        assistant as a coach (see <code>AGENTS.md</code>). Log every decision in{' '}
-        <code>CHANGELOG.md</code>.
-      </p>
-    </main>
+    <ThemeProvider>
+      <div className="app">
+        <Header />
+        <main className="layout">
+          {isLoading && <p>Loading products...</p>}
+          {error && <p>Error: {error}</p>}
+          {!isLoading && !error && (
+            <ProductList list={items} onAdd={handleAdd} />
+          )}
+          <Cart />
+        </main>
+      </div>
+    </ThemeProvider>
   );
 }
