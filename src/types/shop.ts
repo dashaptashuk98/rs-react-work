@@ -11,7 +11,7 @@ export interface CartItem {
   qty: number;
 }
 
-export type Theme = 'light' | 'dark';
+export type Theme = "light" | "dark" | "system";
 
 export interface ThemeContextType {
   theme: Theme;
