@@ -26,7 +26,7 @@ describe('Cart component', () => {
   beforeEach(() => {
     vi.clearAllMocks();
     (useCartStore as unknown as ReturnType<typeof vi.fn>).mockImplementation(
-      (selector?: (state: typeof mockStore) => any) => {
+      (selector?: (state: typeof mockStore) => Partial<typeof mockStore>) => {
         if (selector) {
           return selector(mockStore);
         }
@@ -38,7 +38,7 @@ describe('Cart component', () => {
   describe('empty cart', () => {
     beforeEach(() => {
       (useCartStore as unknown as ReturnType<typeof vi.fn>).mockImplementation(
-        (selector?: (state: any) => any) => {
+        (selector?: (state: { items: CartItem[]; addItem: () => void; removeItem: () => void; decrementItem: () => void; clearCart: () => void }) => Partial<{ items: CartItem[]; addItem: () => void; removeItem: () => void; decrementItem: () => void; clearCart: () => void }>) => {
           const emptyStore = {
             items: [],
             addItem: vi.fn(),
@@ -75,7 +75,8 @@ describe('Cart component', () => {
 
     it('should show cart count in header', () => {
       render(<Cart />);
-      expect(screen.getByText('Cart (3)')).toBeInTheDocument(); // 2 + 1 = 3 items total
+      // 2 + 1 = 3 items total
+      expect(screen.getByText('Cart (3)')).toBeInTheDocument();
     });
 
     it('should show clear button when cart has items', () => {
@@ -121,7 +122,7 @@ describe('Cart component', () => {
     it('should call removeItem when remove button is clicked', () => {
       render(<Cart />);
       
-      const removeButtons = screen.getAllByRole('button', { name: /Remove/i });
+      const removeButtons = screen.getAllByRole('button', { name: /Remove/iu });
       fireEvent.click(removeButtons[0]);
       
       expect(mockStore.removeItem).toHaveBeenCalledWith(1);
@@ -149,7 +150,7 @@ describe('Cart component', () => {
       // Mock item with max quantity
       const maxQtyItem: CartItem = { id: 3, title: 'Max Product', price: 5.99, qty: 10 };
       (useCartStore as unknown as ReturnType<typeof vi.fn>).mockImplementation(
-        (selector?: (state: any) => any) => {
+        (selector?: (state: { items: CartItem[]; addItem: () => void; removeItem: () => void; decrementItem: () => void; clearCart: () => void }) => Partial<{ items: CartItem[]; addItem: () => void; removeItem: () => void; decrementItem: () => void; clearCart: () => void }>) => {
           const storeWithMax = {
             items: [maxQtyItem],
             addItem: vi.fn(),
@@ -176,7 +177,7 @@ describe('Cart component', () => {
       render(<Cart />);
       
       expect(screen.getByLabelText('Shopping cart')).toBeInTheDocument();
-      expect(screen.getAllByLabelText(/Remove/i)[0]).toBeInTheDocument();
+      expect(screen.getAllByLabelText(/Remove/iu)[0]).toBeInTheDocument();
       expect(screen.getAllByLabelText('Decrease quantity')[0]).toBeInTheDocument();
       expect(screen.getAllByLabelText('Increase quantity')[0]).toBeInTheDocument();
     });

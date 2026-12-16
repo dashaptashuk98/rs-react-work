@@ -12,7 +12,7 @@ test.describe('Theme switching', () => {
   test('should toggle theme from light to dark', async ({ page }) => {
     // Find theme toggle button (assuming it exists with appropriate selector)
     // For now, we'll check the document attribute
-    const initialTheme = await page.getAttribute('html', 'data-theme');
+    const _initialTheme = await page.getAttribute('html', 'data-theme');
     
     // If there's a theme toggle button in the UI, click it
     // For now, we'll simulate the toggle by checking the initial state
