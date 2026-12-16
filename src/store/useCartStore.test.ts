@@ -28,7 +28,7 @@ describe('useCartStore', () => {
   describe('addItem', () => {
     it('should add new product to cart with quantity 1', () => {
       const { result } = renderHook(() => useCartStore());
-      
+
       act(() => {
         result.current.addItem(mockProduct);
       });
@@ -42,7 +42,7 @@ describe('useCartStore', () => {
 
     it('should increment quantity when adding same product', () => {
       const { result } = renderHook(() => useCartStore());
-      
+
       act(() => {
         result.current.addItem(mockProduct);
         result.current.addItem(mockProduct);
@@ -54,7 +54,7 @@ describe('useCartStore', () => {
 
     it('should increment quantity without limit', () => {
       const { result } = renderHook(() => useCartStore());
-      
+
       act(() => {
         // Add 15 times
         for (let i = 0; i < 15; i++) {
@@ -72,7 +72,7 @@ describe('useCartStore', () => {
         title: 'Second Product',
         price: 19.99,
       };
-      
+
       act(() => {
         result.current.addItem(mockProduct);
         result.current.addItem(secondProduct);
@@ -87,7 +87,7 @@ describe('useCartStore', () => {
   describe('decrementItem', () => {
     it('should decrement quantity of existing item', () => {
       const { result } = renderHook(() => useCartStore());
-      
+
       act(() => {
         result.current.addItem(mockProduct);
         result.current.addItem(mockProduct); // Quantity 2
@@ -99,7 +99,7 @@ describe('useCartStore', () => {
 
     it('should remove item when quantity reaches zero', () => {
       const { result } = renderHook(() => useCartStore());
-      
+
       act(() => {
         result.current.addItem(mockProduct); // Quantity 1
         result.current.decrementItem(mockProduct.id);
@@ -111,7 +111,7 @@ describe('useCartStore', () => {
     it('should do nothing when decrementing non-existent item', () => {
       const { result } = renderHook(() => useCartStore());
       const initialState = result.current.items;
-      
+
       act(() => {
         result.current.decrementItem(999); // Non-existent ID
       });
@@ -128,7 +128,7 @@ describe('useCartStore', () => {
         title: 'Second Product',
         price: 19.99,
       };
-      
+
       act(() => {
         result.current.addItem(mockProduct);
         result.current.addItem(secondProduct);
@@ -141,12 +141,12 @@ describe('useCartStore', () => {
 
     it('should do nothing when removing non-existent item', () => {
       const { result } = renderHook(() => useCartStore());
-      
+
       act(() => {
         result.current.addItem(mockProduct);
         const initialState = [...result.current.items];
         result.current.removeItem(999); // Non-existent ID
-        
+
         expect(result.current.items).toEqual(initialState);
       });
     });
@@ -155,7 +155,7 @@ describe('useCartStore', () => {
   describe('clearCart', () => {
     it('should remove all items from cart', () => {
       const { result } = renderHook(() => useCartStore());
-      
+
       act(() => {
         result.current.addItem(mockProduct);
         result.current.addItem({ ...mockProduct, id: 2 });
@@ -169,7 +169,7 @@ describe('useCartStore', () => {
   describe('selectors', () => {
     it('should calculate total count correctly', () => {
       const { result } = renderHook(() => useCartStore());
-      
+
       act(() => {
         result.current.addItem(mockProduct);
         result.current.addItem(mockProduct); // Quantity 2 for first product
@@ -183,18 +183,15 @@ describe('useCartStore', () => {
 
     it('should calculate total price correctly', () => {
       const { result } = renderHook(() => useCartStore());
-      
+
       act(() => {
         result.current.addItem(mockProduct);
         result.current.addItem(mockProduct); // 2 * 9.99 = 19.98
-        result.current.addItem({ ...mockProduct, id: 2, price: 5.00 }); // 5.00
+        result.current.addItem({ ...mockProduct, id: 2, price: 5.0 }); // 5.00
       });
 
       // Calculate total price manually
-      const totalPrice = result.current.items.reduce(
-        (sum, item) => sum + item.price * item.qty,
-        0
-      );
+      const totalPrice = result.current.items.reduce((sum, item) => sum + item.price * item.qty, 0);
       expect(totalPrice).toBeCloseTo(24.98, 2);
     });
   });

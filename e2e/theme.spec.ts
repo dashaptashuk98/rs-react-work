@@ -13,11 +13,11 @@ test.describe('Theme switching', () => {
     // Find theme toggle button (assuming it exists with appropriate selector)
     // For now, we'll check the document attribute
     const _initialTheme = await page.getAttribute('html', 'data-theme');
-    
+
     // If there's a theme toggle button in the UI, click it
     // For now, we'll simulate the toggle by checking the initial state
     // and verifying we can detect theme changes
-    
+
     // Check that theme attribute exists on html element
     const htmlElement = page.locator('html');
     await expect(htmlElement).toHaveAttribute('data-theme');
@@ -26,7 +26,7 @@ test.describe('Theme switching', () => {
   test('should persist theme preference across reloads', async ({ page }) => {
     // Get initial theme
     const initialTheme = await page.getAttribute('html', 'data-theme');
-    
+
     // Toggle theme by updating localStorage (simulating UI toggle)
     const newTheme = initialTheme === 'light' ? 'dark' : 'light';
     await page.evaluate((theme) => {
@@ -62,7 +62,7 @@ test.describe('Theme switching', () => {
     // Verify theme attribute is on html element
     const htmlElement = page.locator('html');
     await expect(htmlElement).toHaveAttribute('data-theme');
-    
+
     // Theme should affect CSS custom properties
     // We can check that theme-specific classes or attributes are present
     const theme = await htmlElement.getAttribute('data-theme');
@@ -72,23 +72,23 @@ test.describe('Theme switching', () => {
   test('should handle theme toggle multiple times', async ({ page }) => {
     // Get initial theme
     let currentTheme = await page.getAttribute('html', 'data-theme');
-    
+
     // Toggle theme 3 times
     for (let i = 0; i < 3; i++) {
       const newTheme = currentTheme === 'light' ? 'dark' : 'light';
-      
+
       await page.evaluate((theme) => {
         localStorage.setItem('theme', JSON.stringify(theme));
         document.documentElement.setAttribute('data-theme', theme);
       }, newTheme);
-      
+
       // Verify theme changed
       await expect(page.locator('html')).toHaveAttribute('data-theme', newTheme);
-      
+
       // Reload and verify persistence
       await page.reload();
       await expect(page.locator('html')).toHaveAttribute('data-theme', newTheme);
-      
+
       currentTheme = newTheme;
     }
   });

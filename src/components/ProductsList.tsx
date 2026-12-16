@@ -1,5 +1,5 @@
-import type { Product } from "../types/shop";
-import { useCartStore } from "../store/useCartStore";
+import type { Product } from '../types/shop';
+import { useCartStore } from '../store/useCartStore';
 
 interface ProductListProps {
   list: Product[];

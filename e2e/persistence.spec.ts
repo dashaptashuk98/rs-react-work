@@ -29,7 +29,7 @@ test.describe('Persistence across navigation and reloads', () => {
     // Add product and clear cart
     const addButton = page.locator('button:has-text("Add to cart")').first();
     await addButton.click();
-    
+
     const clearButton = page.locator('button:has-text("Clear")');
     await clearButton.click();
 
@@ -49,7 +49,7 @@ test.describe('Persistence across navigation and reloads', () => {
     const firstAddButton = page.locator('button:has-text("Add to cart")').first();
     await firstAddButton.click();
     await firstAddButton.click(); // Quantity 2
-    
+
     const secondAddButton = page.locator('button:has-text("Add to cart")').nth(1);
     await secondAddButton.click(); // Quantity 1
 
@@ -66,10 +66,10 @@ test.describe('Persistence across navigation and reloads', () => {
     // Verify individual quantities
     const qtyValues = page.locator('.qty-value');
     await expect(qtyValues).toHaveCount(2);
-    
+
     const firstQty = await qtyValues.first().textContent();
     const secondQty = await qtyValues.nth(1).textContent();
-    
+
     expect(firstQty).toBe('2');
     expect(secondQty).toBe('1');
   });
@@ -77,14 +77,14 @@ test.describe('Persistence across navigation and reloads', () => {
   test('should persist cart across navigation (if app has multiple routes)', async ({ page }) => {
     // This test assumes the app might have multiple routes in the future
     // For now, we'll test with current page navigation
-    
+
     // Add product to cart
     const addButton = page.locator('button:has-text("Add to cart")').first();
     await addButton.click();
 
     // Navigate away and back (simulate navigation)
     await page.goto('/');
-    
+
     // Verify cart still has item
     const cartCount = page.locator('h2:has-text("Cart")');
     await expect(cartCount).toContainText('Cart (1)');

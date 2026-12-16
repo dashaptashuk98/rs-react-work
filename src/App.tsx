@@ -1,11 +1,11 @@
-import { useEffect } from "react";
-import "./App.css";
-import Header from "./components/Header";
-import ProductCard from "./components/ProductCard";
-import Cart from "./components/Cart";
-import { useProductsStore } from "./store/useProductsStore";
-import { useCartStore } from "./store/useCartStore";
-import { ThemeProvider } from "./context/ThemeProvider";
+import { useEffect } from 'react';
+import './App.css';
+import Header from './components/Header';
+import ProductCard from './components/ProductCard';
+import Cart from './components/Cart';
+import { useProductsStore } from './store/useProductsStore';
+import { useCartStore } from './store/useCartStore';
+import { ThemeProvider } from './context/ThemeProvider';
 
 export function App() {
   const items = useProductsStore((state) => state.items);
@@ -37,11 +37,7 @@ export function App() {
               <h2>Products</h2>
               <div className="grid">
                 {items.map((product) => (
-                  <ProductCard
-                    key={product.id}
-                    product={product}
-                    onAdd={handleAdd}
-                  />
+                  <ProductCard key={product.id} product={product} onAdd={handleAdd} />
                 ))}
               </div>
             </section>

@@ -35,7 +35,7 @@ describe('useProductsStore', () => {
   describe('fetchProducts', () => {
     it('should set isLoading to true when starting fetch', async () => {
       const { result } = renderHook(() => useProductsStore());
-      
+
       // Mock successful fetch
       globalThis.fetch = vi.fn().mockResolvedValue({
         ok: true,
@@ -107,7 +107,7 @@ describe('useProductsStore', () => {
 
     it('should clear previous error on new fetch attempt', async () => {
       const { result } = renderHook(() => useProductsStore());
-      
+
       // First, set an error
       act(() => {
         useProductsStore.setState({ error: 'Previous error' });

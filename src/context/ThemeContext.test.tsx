@@ -22,11 +22,11 @@ describe('ThemeContext', () => {
     // Clear localStorage and reset mocks
     localStorage.clear();
     vi.clearAllMocks();
-    
+
     // Mock matchMedia
     Object.defineProperty(window, 'matchMedia', {
       writable: true,
-      value: vi.fn().mockImplementation(query => ({
+      value: vi.fn().mockImplementation((query) => ({
         matches: false,
         media: query,
         onchange: null,
@@ -44,9 +44,9 @@ describe('ThemeContext', () => {
       render(
         <ThemeProvider>
           <div data-testid="child">Test Child</div>
-        </ThemeProvider>
+        </ThemeProvider>,
       );
-      
+
       expect(screen.getByTestId('child')).toBeInTheDocument();
     });
 
@@ -54,28 +54,28 @@ describe('ThemeContext', () => {
       render(
         <ThemeProvider>
           <TestComponent />
-        </ThemeProvider>
+        </ThemeProvider>,
       );
-      
+
       const htmlElement = document.documentElement;
       expect(htmlElement.getAttribute('data-theme')).toBeDefined();
     });
 
     it('should use saved theme from localStorage', () => {
       localStorage.setItem('theme', JSON.stringify('dark'));
-      
+
       render(
         <ThemeProvider>
           <TestComponent />
-        </ThemeProvider>
+        </ThemeProvider>,
       );
-      
+
       expect(screen.getByTestId('theme-value')).toHaveTextContent('dark');
     });
 
     it('should use system preference when no saved theme', () => {
       // Mock dark mode preference
-      window.matchMedia = vi.fn().mockImplementation(query => ({
+      window.matchMedia = vi.fn().mockImplementation((query) => ({
         matches: query === '(prefers-color-scheme: dark)',
         media: query,
         onchange: null,
@@ -85,32 +85,32 @@ describe('ThemeContext', () => {
         removeEventListener: vi.fn(),
         dispatchEvent: vi.fn(),
       }));
-      
+
       render(
         <ThemeProvider>
           <TestComponent />
-        </ThemeProvider>
+        </ThemeProvider>,
       );
-      
+
       expect(screen.getByTestId('theme-value')).toHaveTextContent('dark');
     });
 
     it('should toggle theme when toggleTheme is called', async () => {
       const user = userEvent.setup();
-      
+
       render(
         <ThemeProvider>
           <TestComponent />
-        </ThemeProvider>
+        </ThemeProvider>,
       );
-      
+
       const initialTheme = screen.getByTestId('theme-value').textContent;
       const toggleButton = screen.getByTestId('toggle-button');
-      
+
       await act(async () => {
         await user.click(toggleButton);
       });
-      
+
       const newTheme = screen.getByTestId('theme-value').textContent;
       expect(newTheme).not.toBe(initialTheme);
     });
@@ -118,19 +118,19 @@ describe('ThemeContext', () => {
     it('should save theme to localStorage when toggled', async () => {
       const user = userEvent.setup();
       const setItemSpy = vi.spyOn(Storage.prototype, 'setItem');
-      
+
       render(
         <ThemeProvider>
           <TestComponent />
-        </ThemeProvider>
+        </ThemeProvider>,
       );
-      
+
       const toggleButton = screen.getByTestId('toggle-button');
-      
+
       await act(async () => {
         await user.click(toggleButton);
       });
-      
+
       expect(setItemSpy).toHaveBeenCalledWith('theme', expect.any(String));
     });
 
@@ -138,16 +138,16 @@ describe('ThemeContext', () => {
       const setItemSpy = vi.spyOn(Storage.prototype, 'setItem').mockImplementation(() => {
         throw new Error('Storage error');
       });
-      
+
       // Should not throw error
       expect(() => {
         render(
           <ThemeProvider>
             <TestComponent />
-          </ThemeProvider>
+          </ThemeProvider>,
         );
       }).not.toThrow();
-      
+
       setItemSpy.mockRestore();
     });
   });
@@ -156,11 +156,11 @@ describe('ThemeContext', () => {
     it('should throw error when used outside ThemeProvider', () => {
       // Suppress console error for this test
       const consoleError = vi.spyOn(console, 'error').mockImplementation(() => {});
-      
+
       expect(() => {
         render(<TestComponent />);
       }).toThrow();
-      
+
       consoleError.mockRestore();
     });
 
@@ -168,9 +168,9 @@ describe('ThemeContext', () => {
       render(
         <ThemeProvider>
           <TestComponent />
-        </ThemeProvider>
+        </ThemeProvider>,
       );
-      
+
       expect(screen.getByTestId('theme-value')).toBeInTheDocument();
       expect(screen.getByTestId('toggle-button')).toBeInTheDocument();
     });
@@ -181,37 +181,37 @@ describe('ThemeContext', () => {
       const { rerender } = render(
         <ThemeProvider>
           <TestComponent />
-        </ThemeProvider>
+        </ThemeProvider>,
       );
-      
+
       const initialTheme = screen.getByTestId('theme-value').textContent;
-      
+
       // Force re-render
       rerender(
         <ThemeProvider>
           <TestComponent />
-        </ThemeProvider>
+        </ThemeProvider>,
       );
-      
+
       expect(screen.getByTestId('theme-value')).toHaveTextContent(initialTheme);
     });
 
     it('should update html attribute when theme changes', async () => {
       const user = userEvent.setup();
-      
+
       render(
         <ThemeProvider>
           <TestComponent />
-        </ThemeProvider>
+        </ThemeProvider>,
       );
-      
+
       const initialTheme = document.documentElement.getAttribute('data-theme');
       const toggleButton = screen.getByTestId('toggle-button');
-      
+
       await act(async () => {
         await user.click(toggleButton);
       });
-      
+
       const newTheme = document.documentElement.getAttribute('data-theme');
       expect(newTheme).not.toBe(initialTheme);
     });
