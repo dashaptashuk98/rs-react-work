@@ -70,7 +70,6 @@ test.describe("Cart functionality", () => {
   test("should clear entire cart with clear button", async ({ page }) => {
     // Add multiple products
     const addButtons = page.locator('button:has-text("Add to cart")');
-    const count = await addButtons.count();
 
     // Add first product and wait for cart to update
     await addButtons.first().click();
@@ -81,7 +80,6 @@ test.describe("Cart functionality", () => {
     await expect(page.locator('h2:has-text("Cart")')).toContainText("Cart (2)");
 
     // Wait for clear button to be visible - it should appear when cart has items
-    // Try different selectors to find the clear button
     const clearButton = page.locator('button:has-text("Clear")');
     await expect(clearButton).toBeVisible();
 
@@ -102,7 +100,7 @@ test.describe("Cart functionality", () => {
 
     // Get price of first product
     const firstPriceText = await page.locator(".price").first().textContent();
-    const firstPrice = parseFloat(firstPriceText?.replace("$", "") || "0");
+    const firstPrice = Number(firstPriceText?.replace("$", "") || "0");
 
     // Add second product
     const secondAddButton = page
@@ -112,14 +110,14 @@ test.describe("Cart functionality", () => {
 
     // Get price of second product
     const secondPriceText = await page.locator(".price").nth(1).textContent();
-    const secondPrice = parseFloat(secondPriceText?.replace("$", "") || "0");
+    const secondPrice = Number(secondPriceText?.replace("$", "") || "0");
 
     const expectedTotal = firstPrice + secondPrice;
 
     // Verify total price
     const totalElement = page.locator(".cart-total strong");
     const totalText = await totalElement.textContent();
-    const total = parseFloat(totalText?.replace("$", "") || "0");
+    const total = Number(totalText?.replace("$", "") || "0");
 
     expect(total).toBeCloseTo(expectedTotal, 2);
   });
